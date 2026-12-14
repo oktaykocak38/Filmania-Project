@@ -2,6 +2,7 @@ const bodyParser = require("../utils/body-parser")
 const crypto = require("crypto")
 const {readMovies,writeMovies} = require("../utils/movie-data")
 const  validateData = require("../utils/validate-data")
+
 const handlePost = async (req,res) => {
 
     const body = await bodyParser(req)

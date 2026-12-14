@@ -5,6 +5,8 @@ import { Clapperboard, Star } from "lucide-react";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
+import api from './../service/api';
+
 const Form = () => {
 
   const navigate = useNavigate();
@@ -13,9 +15,9 @@ const Form = () => {
 
   const {isPending,mutate} = useMutation({
     mutationFn:(body) => api.post("/movies",body),
-    onSuccess:() => {
+    onSuccess:(res) => {
       toast.success("Yeni Film oluşturuldu")
-      navigate(`/movie${res.data.movie.id}`)
+      navigate(`/movie/${res.data.movie.id}`)
     },
     onError:(err) => {
       toast.error(err.response?.data?.message || "Hata Oluştu")

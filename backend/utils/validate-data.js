@@ -4,13 +4,14 @@ const keys = [
   "genre",
   "rating",
   "description",
-  "diroctor",
+  "director",
   "cast",
   "duration",
   "language",
   "image",
 ];
 const validateData = (body, res) => {
+
   const missingFields = keys.filter((key) => !body[key]);
 
   if (missingFields.length > 0) {
@@ -24,6 +25,7 @@ const validateData = (body, res) => {
     );
     return false;
   }
+  return true;
 };
 
 module.exports = validateData;
